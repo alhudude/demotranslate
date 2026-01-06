@@ -1,0 +1,92 @@
+import { useState } from "react";
+import TranslatorCard from "@/components/TranslatorCard";
+import ExampleSentences from "@/components/ExampleSentences";
+
+const translations: Record<string, string> = {
+  "I opened the door.": "فتحتُ الباب.",
+  "I looked out of the window.": "نظرتُ من النافذة.",
+  "He saw the dog, so he pet him.": "رأى الكلبَ فقام بمداعبته.",
+  "I don't know Adam nor do I know Amir.": "لا أعرف آدم ولا أعرف أمير.",
+  "She played on the computer, even though she was not allowed to.":
+    "لعبت على الحاسوب، على الرغم من أنه لم يكن مسموحًا لها بذلك.",
+  "She tried the food after she cooked it.": "جرّبت الطعام بعد أن طبخته.",
+  "Photosynthesis is when plants take energy from the sunlight, carbon dioxide from the air, and water to make glucose (the plant's food).":
+    "التركيب الضوئي هو عملية تأخذ فيها النباتات الطاقة من ضوء الشمس وثاني أكسيد الكربون من الهواء والماء لإنتاج الجلوكوز (غذاء النبات).",
+  "Evaporation is when the sun turns liquid water into water vapour, forming clouds.":
+    "التبخر هو عندما تحوّل الشمس الماء السائل إلى بخار ماء، مكوّنة السحب.",
+  "I'm so hungry, I could eat a horse.": "أنا جائع جدًا.",
+  "It's raining cats and dogs.": "إنها تمطر بغزارة.",
+};
+
+const exampleSentences = Object.keys(translations);
+
+const Index = () => {
+  const [inputText, setInputText] = useState("");
+  const [result, setResult] = useState<string | null>(null);
+  const [isError, setIsError] = useState(false);
+
+  const handleTranslate = () => {
+    const trimmedInput = inputText.trim();
+    if (translations[trimmedInput]) {
+      setResult(translations[trimmedInput]);
+      setIsError(false);
+    } else {
+      setResult("This sentence is not part of the DemoTranslate dataset.");
+      setIsError(true);
+    }
+  };
+
+  const handleSelectExample = (sentence: string) => {
+    setInputText(sentence);
+    setResult(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="py-8 px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-3">
+            <span className="text-gradient">DemoTranslate</span>
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            English → Arabic translation demo 🌍
+          </p>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="px-4 pb-12">
+        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
+          {/* Translator */}
+          <div className="md:col-span-1">
+            <TranslatorCard
+              inputText={inputText}
+              onInputChange={setInputText}
+              onTranslate={handleTranslate}
+              translation={result}
+              isError={isError}
+            />
+          </div>
+
+          {/* Examples */}
+          <div className="md:col-span-1">
+            <ExampleSentences
+              sentences={exampleSentences}
+              onSelect={handleSelectExample}
+            />
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="py-6 text-center text-sm text-muted-foreground">
+        <p>
+          ✨ A demo translator with a fixed dataset of sentences
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
